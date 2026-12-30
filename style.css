@@ -1,0 +1,50 @@
+/* "Evidence tower": sunlit plaza, plum ink, teal = truth, berry = the claim */
+@font-face{font-family:Bric;src:url(fonts/display.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/mono.woff2);font-display:swap}
+:root{--ink:#2a0e3a;--teal:#00695f;--berry:#a50f52;--sun:#ffc43d;--cream:#fff0cc}
+*{box-sizing:border-box;margin:0}
+html{background:#ff8d6b}
+body{font:16px/1.5 Bric,system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#ffd25e 0,#ffab55 45%,#ff8d6b 100%);min-height:100vh;padding:clamp(12px,3vw,32px);max-width:1280px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.brand{width:100%;font-weight:800;display:flex;gap:10px;align-items:center;font-size:20px}
+.cube{width:18px;height:18px;background:var(--ink);box-shadow:5px -5px 0 var(--teal);margin-top:5px}
+h1{font-size:clamp(28px,4.6vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.02em;flex:1 1 520px}
+h2{font-size:17px;font-weight:700;margin:4px 0 8px}
+h2 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ink);color:var(--sun);font-size:13px;margin-right:4px}
+button,.ghost{font:600 15px Bric,sans-serif;border:2px solid var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;background:transparent;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-align:center}
+button:active,.ghost:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.primary{background:var(--ink);color:var(--cream);box-shadow:0 4px 0 #7a2457}
+.wide{width:100%;margin-top:6px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px}
+.panel,.rows{background:var(--cream);border-radius:20px;padding:18px;box-shadow:0 14px 30px -18px #6b1d0a}
+input:not([type=checkbox]){min-width:0;width:100%;font:15px Plex,monospace;padding:9px 10px;border:2px solid var(--ink);border-radius:10px;background:#fffaf0;color:var(--ink)}
+#claim{font-size:21px;border-color:var(--berry)}
+label{font-size:13px;font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-bottom:14px}
+.def{font-size:14px;margin-bottom:8px}.hint{font-size:12.5px;margin:6px 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px}
+#msg{font-size:13px;color:var(--berry);font-weight:600;margin-top:8px;min-height:1em}
+.stage{min-width:0;display:flex;flex-direction:column;gap:12px}
+#verdict{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+#verdict b{font-size:clamp(19px,2.4vw,27px);font-weight:800;width:100%}
+.num{font:14px Plex,monospace}.num strong{display:block;font-size:clamp(20px,2.6vw,30px)}
+.num.t{color:#004a43}.num.c{color:#76093a}
+.scene{position:relative;height:clamp(320px,52vh,500px)}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.drag{position:absolute;right:8px;bottom:4px;font:12px Plex,monospace}
+#causes{display:flex;flex-wrap:wrap;gap:10px}
+.cause{background:var(--cream);text-align:left;flex:1 1 220px}
+.cause small{display:block;font:13px Plex,monospace;margin-top:2px}
+.cause[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.rows{margin-top:20px}.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tablewrap{overflow:auto;max-height:340px}
+table{border-collapse:collapse;width:100%;font:13px Plex,monospace;white-space:nowrap}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #2a0e3a26}th{position:sticky;top:0;background:var(--cream)}
+tbody tr{animation:rise .35s both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+#audit{font:12.5px Plex,monospace;padding-left:22px;overflow-wrap:anywhere}
+footer{font-size:13.5px;margin-top:22px;max-width:760px}footer p{margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media(max-width:820px){main{grid-template-columns:1fr}.scene{height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

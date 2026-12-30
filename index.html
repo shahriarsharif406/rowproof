@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RowProof: check an AI's number against your own rows</title>
+<meta name="description" content="Recompute an AI-reported number from raw rows and see which rows cause the gap.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <div class="brand"><span class="cube" aria-hidden="true"></span>RowProof</div>
+  <h1>Your AI gave a number.<br>See which rows prove it wrong.</h1>
+  <button id="sample" class="primary">Try the sample shop data</button>
+  <label class="ghost">Upload CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+</header>
+<main>
+  <section class="panel" aria-label="Inputs">
+    <h2><i>1</i> The metric</h2>
+    <p class="def"><b>Net revenue</b> = paid orders, no test accounts, each order_id once, minus refunds, month in local time.</p>
+    <div class="pair">
+      <label>Month<input id="month" type="month" value="2026-03"></label>
+      <label>UTC offset (hours)<input id="offset" type="number" step="0.5" value="6"></label>
+    </div>
+    <h2><i>2</i> The AI's exact number</h2>
+    <label class="sr" for="claim">AI's number</label>
+    <input id="claim" inputmode="decimal" placeholder="e.g. 1162345.50">
+    <p class="hint">Paste it unrounded. A rounded number can match the wrong cause.</p>
+    <button id="verify" class="primary wide">Prove it</button>
+    <details><summary>Ask Gemini for the number (optional)</summary>
+      <p class="hint">Sends the order rows, without the customer column, to Google with your own key. The key is not stored.</p>
+      <label class="sr" for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="Gemini API key">
+      <button id="askai" class="ghost wide">Ask: what was net revenue?</button>
+    </details>
+    <p id="msg" role="status"></p>
+  </section>
+  <section class="stage" aria-label="Result">
+    <div id="verdict" aria-live="polite"><b>Load data, paste a number, press Prove it.</b></div>
+    <div class="scene"><canvas id="c" role="img" aria-label="3D chart from the recomputed number to the AI number"></canvas>
+      <span class="drag">drag to turn</span></div>
+    <div id="causes"></div>
+  </section>
+</main>
+<section class="rows" hidden id="rowsec">
+  <div class="rowhead"><h2 id="rowtitle">Rows behind the gap</h2>
+    <label class="check"><input id="mask" type="checkbox" checked> Mask customers</label></div>
+  <div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Test</th><th>Created (UTC)</th><th>Amount</th><th>Refund</th><th>Effect</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+<section class="rows" id="auditsec" hidden>
+  <div class="rowhead"><h2>Audit log</h2><button id="export" class="ghost">Download log</button></div>
+  <ol id="audit"></ol>
+</section>
+<footer>
+  <p><b>What this proves, and what it doesn't.</b> RowProof recomputes your definition from your rows, then checks 31 combinations of five common mistakes. An exact match shows which mistake produces the AI's number. It does not show what the AI really did. If nothing matches, it says so.</p>
+  <p>Your file stays in this browser unless you use the optional Gemini button. Sample data is synthetic.</p>
+</footer>
+<script src="engine.js"></script><script src="gemini.js"></script><script src="scene.js"></script><script src="app.js"></script>
+</body></html>
