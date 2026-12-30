@@ -3,8 +3,8 @@
 @font-face{font-family:Plex;src:url(fonts/mono.woff2);font-display:swap}
 :root{--ink:#2a0e3a;--teal:#00695f;--berry:#a50f52;--sun:#ffc43d;--cream:#fff0cc}
 *{box-sizing:border-box;margin:0}
-html{background:#ff8d6b}
-body{font:16px/1.5 Bric,system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#ffd25e 0,#ffab55 45%,#ff8d6b 100%);min-height:100vh;padding:clamp(12px,3vw,32px);max-width:1280px;margin:auto}
+html{background:linear-gradient(165deg,#ffd25e 0,#ffab55 45%,#ff8d6b 100%);min-height:100%}
+body{font:16px/1.5 Bric,system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:clamp(12px,3vw,32px);max-width:1280px;margin:auto}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
 .brand{width:100%;font-weight:800;display:flex;gap:10px;align-items:center;font-size:20px}
 .cube{width:18px;height:18px;background:var(--ink);box-shadow:5px -5px 0 var(--teal);margin-top:5px}
