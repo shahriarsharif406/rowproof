@@ -23,13 +23,13 @@
     }
     function draw(now) {
       ctx.clearRect(0, 0, W, H); hits = [];
-      const n = Math.max(bars.length, 2), span = (n - 1) * 1.7;
+      const n = Math.max(bars.length, 2), span = (n - 1) * 2.3;
       const k = Math.min(W / (span + 3.4), H / 6.4);
       for (let i = -6; i <= 6; i++) {
         poly([project(i, 0, -3, k), project(i, 0, 3, k)], null, 'rgba(42,14,58,.16)');
         if (Math.abs(i) <= 3) poly([project(-6, 0, i, k), project(6, 0, i, k)], null, 'rgba(42,14,58,.16)');
       }
-      const list = bars.map((b, i) => ({ ...b, i, x: i * 1.7 - span / 2 }))
+      const list = bars.map((b, i) => ({ ...b, i, x: i * 2.3 - span / 2 }))
         .sort((a, b) => project(b.x, 0, 0, k)[2] - project(a.x, 0, 0, k)[2]);
       for (const b of list) {
         const p = still ? 1 : Math.max(0, Math.min(1, (now - born - b.i * 260) / 700)), e = 1 - Math.pow(1 - p, 3);
