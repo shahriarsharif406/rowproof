@@ -24,6 +24,15 @@ assert.strictEqual(P.parseClaim('1.16M').tolerance, 500000);
 assert.strictEqual(P.parseClaim('1162000').tolerance, 50000);
 assert.strictEqual(P.parseClaim('1162345').tolerance, 50);
 assert.strictEqual(P.parseClaim('about 5'), null);
+/* pasted AI answers: one clear number is read, anything doubtful is refused */
+assert.strictEqual(P.findClaim('Revenue in March 2026 was $988,243.08.').cents, 98824308);
+assert.strictEqual(P.findClaim('Net revenue was about 0.988 million.').cents, 98800000);
+assert.strictEqual(P.findClaim('There were 480 orders.').cents, 48000);
+assert.strictEqual(P.findClaim('2026').cents, 202600);
+assert.strictEqual(P.findClaim('March 31 revenue was 500'), null);
+assert.strictEqual(P.findClaim('Up 12% to 988243').cents, 98824300);
+assert.strictEqual(P.findClaim('On 2026-03-01 it was 1.2M').cents, 120000000);
+assert.strictEqual(P.findClaim('no number here'), null);
 /* all three metrics, with rounding: a reported cause must really reproduce the claim */
 for (const metric of Object.keys(P.METRICS)) for (let seed = 1; seed <= 40; seed++) {
   const rows = P.sample(600, seed), c = { ...cfg, metric };

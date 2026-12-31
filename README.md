@@ -12,7 +12,7 @@ Run locally: `python3 -m http.server` in this folder. Tests: `node test.js`.
 ## How it works
 1. **Your definition:** pick net revenue, order count or average order value, and switch each rule on or off.
 2. **Recompute:** integer cents, so there is no floating-point drift.
-3. **Read the AI's number as written:** `988,243.08` must match to the cent; `0.988M` is matched within its rounding, and the screen says so.
+3. **Read the AI's number as written:** paste the number or the whole answer; if more than one number could be meant, it asks instead of guessing. `988,243.08` must match to the cent; `0.988M` is matched within its rounding, and the screen says so.
 4. **Explain:** every combination of the active rules being broken (up to 31) is searched, smallest first.
 5. **Honest states:** match, explained, ambiguous (several causes fit), no explanation found. A near miss is labelled a lead, not proof.
 6. **Take it with you:** copy the finding as a short message, or download the audit log with a data fingerprint.

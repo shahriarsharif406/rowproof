@@ -61,10 +61,11 @@
 
   function run() {
     $('msg').textContent = '';
-    const claim = P.parseClaim($('claim').value);
+    const claim = P.findClaim($('claim').value);
     if (!rows) return void ($('msg').textContent = 'Load the sample or upload a CSV first.');
-    if (!claim) return void ($('msg').textContent = 'Enter the AI number, for example 1162345.50 or 1.16M.');
+    if (!claim) return void ($('msg').textContent = 'Could not tell which number is the answer. Type it alone, for example 1162345.50 or 1.16M.');
     if (!/^\d{4}-\d\d$/.test(cfg().month)) return void ($('msg').textContent = 'Choose a month.');
+    if (claim.read) $('msg').textContent = `Read ${claim.read} from the text you pasted.`;
     result = P.verify(rows, cfg(), claim.cents, claim.tolerance); view = result.explanations[0] || null;
     const v = $('verdict'); v.replaceChildren();
     const off = show(Math.abs(result.gap)), round = result.tolerance ? ` within rounding (±${show(result.tolerance)})` : ', exact';

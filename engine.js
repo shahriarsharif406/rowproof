@@ -58,6 +58,20 @@
     const tolerance = step <= 1 ? 0 : Math.floor(step / 2);
     return { cents, tolerance };
   }
+  /* A whole AI answer pasted in: take the number only when exactly one candidate is left, never guess. */
+  function findClaim(text) {
+    const direct = parseClaim(text);
+    if (direct) return { ...direct, read: null };
+    const found = [];
+    const re = /(?<![\w.\-\/])-?\d+(?:,\d{3})*(?:\.\d+)?(?:\s?(?:million|thousand)\b|[kKmM]\b)?(?![\w%\-\/]|\s?%|\.\d)/gi;
+    for (const [hit] of String(text).matchAll(re)) {
+      if (/^(19|20)\d\d$/.test(hit)) continue; /* a year */
+      found.push(hit.replace(/\s?million/i, 'M').replace(/\s?thousand/i, 'K'));
+    }
+    if (found.length !== 1) return null;
+    const one = parseClaim(found[0]);
+    return one && { ...one, read: found[0] };
+  }
   function combos(keys, k, start = 0) {
     if (k === 0) return [[]];
     const res = [];
@@ -175,7 +189,7 @@
     if (!table.length) throw new Error('No data rows.');
     return toRows(table, guessMapping(table[0]));
   }
-  const api = { RULES, KEYS, METRICS, FIELDS, REQUIRED, activeKeys, contributions, total, value, parseClaim, verify, sample,
+  const api = { RULES, KEYS, METRICS, FIELDS, REQUIRED, activeKeys, contributions, total, value, parseClaim, findClaim, verify, sample,
     splitCSV, guessMapping, toRows, parseCSV };
   if (typeof module !== 'undefined') module.exports = api; else root.RowProof = api;
 })(this);
