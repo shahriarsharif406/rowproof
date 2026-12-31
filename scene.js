@@ -47,7 +47,7 @@
         faces.forEach(f => { poly(f.q, shade(b.color, f.f), '#2a0e3a', 1.2); hits.push({ i: b.i, q: f.q }); });
         const top = [v(-1, hi, -1), v(1, hi, -1), v(1, hi, 1), v(-1, hi, 1)];
         poly(top, shade(b.color, 1.28), b.i === sel ? '#fff' : '#2a0e3a', b.i === sel ? 3 : 1.2); hits.push({ i: b.i, q: top });
-        const lp = v(0, hi, 0);
+        const lp = [v(0, hi, 0)[0], Math.min(...top.map(q => q[1])) + 14];
         ctx.textAlign = 'center'; ctx.fillStyle = '#2a0e3a';
         ctx.font = '700 ' + (W < 500 ? 11 : 14) + 'px Bric, sans-serif'; ctx.fillText(b.label, lp[0], lp[1] - 36);
         ctx.font = (W < 500 ? 10 : 12) + 'px Plex, monospace'; ctx.fillText(b.value, lp[0], lp[1] - 21);

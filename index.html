@@ -13,29 +13,42 @@
 </header>
 <main>
   <section class="panel" aria-label="Inputs">
-    <h2><i>1</i> The metric</h2>
-    <p class="def"><b>Net revenue</b> = paid orders, no test accounts, each order_id once, minus refunds, month in local time.</p>
+    <h2><i>1</i> Your definition</h2>
+    <label class="sr" for="metric">Metric</label>
+    <select id="metric"><option value="revenue">Net revenue</option><option value="orders">Order count</option><option value="aov">Average order value</option></select>
+    <fieldset id="rules"><legend class="sr">Rules in this definition</legend>
+      <label class="check"><input type="checkbox" value="include_cancelled" checked> Paid orders only</label>
+      <label class="check"><input type="checkbox" value="include_test" checked> No test accounts</label>
+      <label class="check"><input type="checkbox" value="no_dedup" checked> Each order_id once</label>
+      <label class="check"><input type="checkbox" value="ignore_refunds" checked> Minus refunds</label>
+      <label class="check"><input type="checkbox" value="utc_month" checked> Month in local time</label>
+    </fieldset>
     <div class="pair">
       <label>Month<input id="month" type="month" value="2026-03"></label>
       <label>UTC offset (hours)<input id="offset" type="number" step="0.5" value="6"></label>
     </div>
-    <h2><i>2</i> The AI's exact number</h2>
+    <h2><i>2</i> The AI's number</h2>
     <label class="sr" for="claim">AI's number</label>
-    <input id="claim" inputmode="decimal" placeholder="e.g. 1162345.50">
-    <p class="hint">Paste it unrounded. A rounded number can match the wrong cause.</p>
+    <input id="claim" inputmode="decimal" placeholder="e.g. 1162345.50 or 1.16M">
+    <p class="hint">Rounded is fine. The exact figure gives the strongest proof.</p>
     <button id="verify" class="primary wide">Prove it</button>
     <details><summary>Ask Gemini for the number (optional)</summary>
       <p class="hint">Sends the order rows, without the customer column, to Google with your own key. The key is not stored.</p>
       <label class="sr" for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="Gemini API key">
-      <button id="askai" class="ghost wide">Ask: what was net revenue?</button>
+      <button id="askai" class="ghost wide">Ask Gemini</button>
     </details>
     <p id="msg" role="status"></p>
   </section>
   <section class="stage" aria-label="Result">
+    <div id="tries" hidden><span>Try a case:</span>
+      <button data-case="explained">Two hidden mistakes</button><button data-case="rounded">Rounded answer</button>
+      <button data-case="match">Correct answer</button><button data-case="unexplained">Made-up number</button></div>
+    <div id="mapping" hidden></div>
     <div id="verdict" aria-live="polite"><b>Load data, paste a number, press Prove it.</b></div>
     <div class="scene"><canvas id="c" role="img" aria-label="3D chart from the recomputed number to the AI number"></canvas>
       <span class="drag">drag to turn</span></div>
     <div id="causes"></div>
+    <button id="copy" class="ghost" hidden>Copy the finding</button>
   </section>
 </main>
 <section class="rows" hidden id="rowsec">
@@ -48,7 +61,7 @@
   <ol id="audit"></ol>
 </section>
 <footer>
-  <p><b>What this proves, and what it doesn't.</b> RowProof recomputes your definition from your rows, then checks 31 combinations of five common mistakes. An exact match shows which mistake produces the AI's number. It does not show what the AI really did. If nothing matches, it says so.</p>
+  <p><b>What this proves, and what it doesn't.</b> RowProof recomputes your definition from your rows, then checks every combination of up to five common mistakes. A match shows which mistake produces the AI's number. It does not show what the AI really did. If nothing matches, it says so.</p>
   <p>Your file stays in this browser unless you use the optional Gemini button. Sample data is synthetic.</p>
 </footer>
 <script src="engine.js"></script><script src="gemini.js"></script><script src="scene.js"></script><script src="app.js"></script>

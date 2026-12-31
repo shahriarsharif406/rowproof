@@ -18,4 +18,27 @@ for (let seed = 1; seed <= 100; seed++) {
 const csv = 'order_id,amount,refund,status,is_test,created_at_utc\nA,10.50,0,paid,false,2026-03-02T00:00:00Z';
 assert.strictEqual(P.parseCSV(csv)[0].amount, 1050);
 assert.throws(() => P.parseCSV('a,b\n1,2'), /Missing column/);
+/* precision of the AI's number */
+assert.deepStrictEqual(P.parseClaim('1,162,345.50'), { cents: 116234550, tolerance: 0 });
+assert.strictEqual(P.parseClaim('1.16M').tolerance, 500000);
+assert.strictEqual(P.parseClaim('1162000').tolerance, 50000);
+assert.strictEqual(P.parseClaim('1162345').tolerance, 50);
+assert.strictEqual(P.parseClaim('about 5'), null);
+/* all three metrics, with rounding: a reported cause must really reproduce the claim */
+for (const metric of Object.keys(P.METRICS)) for (let seed = 1; seed <= 40; seed++) {
+  const rows = P.sample(600, seed), c = { ...cfg, metric };
+  const claim = P.value(rows, c, new Set(['include_test', 'no_dedup']));
+  const v = P.verify(rows, c, claim);
+  for (const ex of v.explanations) assert.strictEqual(P.value(rows, c, new Set(ex.map(x => x.key))), claim);
+  assert.strictEqual(P.verify(rows, c, P.value(rows, c, new Set())).status, 'match');
+}
+/* a rule switched off is part of the definition, not a mistake */
+const r = P.sample(600, 3), loose = { ...cfg, off: ['ignore_refunds'] };
+assert(!P.activeKeys(loose).includes('ignore_refunds'));
+assert.strictEqual(P.verify(r, loose, P.value(r, cfg, new Set(['ignore_refunds']))).status, 'match');
+/* messy CSV */
+const messy = '\uFEFFName;Total;Financial Status;Created at;Email\n#1;"1,200.50";paid;2026-03-02 10:00:00 +0600;"a;b@x.com"';
+assert.deepStrictEqual(P.parseCSV(messy)[0], { order_id: '#1', customer: 'a;b@x.com', amount: 120050, refund: 0, status: 'paid', is_test: false, created_at_utc: '2026-03-02T04:00:00Z' });
+assert.throws(() => P.parseCSV('order_id,amount,status,created_at\nA,1,paid,03/04/2026'), /Bad number or date/);
+assert.throws(() => P.parseCSV('order_id,amount,status,created_at\nA,,paid,2026-03-04'), /Bad number or date/);
 console.log('all tests passed;', trials, 'two-mistake trials:', JSON.stringify(count));
